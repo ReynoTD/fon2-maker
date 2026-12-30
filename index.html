@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Fon2 Maker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <header class="brand">
+        <div class="brand-title">
+          <span class="brand-dot"></span>
+          <h1>Fon2 Maker</h1>
+        </div>
+        <span class="badge">LOCAL</span>
+      </header>
+
+      <nav class="mobile-tabs" id="mobileTabs" aria-label="Secciones de control">
+        <button class="mobile-tab active" type="button" data-tab="scene">Escena</button>
+        <button class="mobile-tab" type="button" data-tab="style">Estilo</button>
+        <button class="mobile-tab" type="button" data-tab="palette">Color</button>
+        <button class="mobile-tab" type="button" data-tab="fx">FX</button>
+        <button class="mobile-tab" type="button" data-tab="export">Exportar</button>
+      </nav>
+
+      <div class="sidebar-scroll">
+        <!-- Generator & Format -->
+        <section class="panel" data-tab-panel="scene">
+          <h2 class="panel-title">Escena</h2>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="generatorSelect">Generador</label>
+              <span id="engineBadge" class="engine-badge">2D</span>
+            </div>
+            <select id="generatorSelect"></select>
+          </div>
+
+          <div class="field">
+            <label for="resolutionSelect">Formato / Resolución</label>
+            <select id="resolutionSelect">
+              <option value="1920x1080">1920 × 1080 (16:9 Full HD)</option>
+              <option value="1080x1920">1080 × 1920 (9:16 Reels / Shorts)</option>
+              <option value="1080x1080">1080 × 1080 (1:1 Cuadrado)</option>
+              <option value="3840x2160">3840 × 2160 (4K UHD)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="seedInput">Semilla (Seed)</label>
+            <div class="seed-row">
+              <input id="seedInput" type="text" maxlength="24" spellcheck="false" autocomplete="off" />
+              <button id="newSeedBtn" class="btn btn-secondary" type="button" title="Nueva semilla (R)">Aleatoria</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Palette -->
+        <section class="panel" data-tab-panel="palette">
+          <h2 class="panel-title">Paleta de Colores</h2>
+
+          <div class="field">
+            <select id="palettePresetSelect" aria-label="Paletas predefinidas"></select>
+          </div>
+
+          <div class="color-swatches" id="colorSwatches">
+            <label class="swatch"><input type="color" data-color-idx="0" /><span class="swatch-label">Base</span></label>
+            <label class="swatch"><input type="color" data-color-idx="1" /><span class="swatch-label">C2</span></label>
+            <label class="swatch"><input type="color" data-color-idx="2" /><span class="swatch-label">C3</span></label>
+            <label class="swatch"><input type="color" data-color-idx="3" /><span class="swatch-label">Luz</span></label>
+          </div>
+
+          <div class="btn-row">
+            <button id="invertPaletteBtn" class="btn btn-secondary" type="button">Invertir</button>
+            <button id="shufflePaletteBtn" class="btn btn-secondary" type="button">Mezclar</button>
+          </div>
+        </section>
+
+        <!-- Dynamic Generator Controls -->
+        <section class="panel" data-tab-panel="style">
+          <h2 class="panel-title">Parámetros del Estilo</h2>
+          <div id="dynamicControls" class="dynamic-controls"></div>
+        </section>
+
+        <!-- Post-Processing & Animation -->
+        <section class="panel" data-tab-panel="fx">
+          <h2 class="panel-title">Post-Procesado y Loop</h2>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="grainRange">Film Grain</label>
+              <span id="grainVal" class="val">18%</span>
+            </div>
+            <input id="grainRange" type="range" min="0" max="100" step="1" value="18" />
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="vignetteRange">Vignette</label>
+              <span id="vignetteVal" class="val">35%</span>
+            </div>
+            <input id="vignetteRange" type="range" min="0" max="100" step="1" value="35" />
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="glowRange">Glow / Bloom</label>
+              <span id="glowVal" class="val">25%</span>
+            </div>
+            <input id="glowRange" type="range" min="0" max="100" step="1" value="25" />
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="durationRange">Duración Loop</label>
+              <span id="durationVal" class="val">6.0s</span>
+            </div>
+            <input id="durationRange" type="range" min="2" max="16" step="0.5" value="6" />
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="speedRange">Velocidad Preview</label>
+              <span id="speedVal" class="val">1.00×</span>
+            </div>
+            <input id="speedRange" type="range" min="0.25" max="2.5" step="0.05" value="1" />
+          </div>
+
+          <button id="playPauseBtn" class="btn btn-secondary btn-full" type="button">Pausar Animación</button>
+        </section>
+
+        <!-- Presets -->
+        <section class="panel" data-tab-panel="export">
+          <h2 class="panel-title">Presets Locales</h2>
+
+          <div class="seed-row">
+            <input id="presetNameInput" type="text" placeholder="Nombre del preset..." maxlength="32" />
+            <button id="savePresetBtn" class="btn btn-secondary" type="button">Guardar</button>
+          </div>
+
+          <div class="field" style="margin-top: 8px;">
+            <select id="savedPresetsSelect">
+              <option value="">-- Sin presets guardados --</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button id="loadPresetBtn" class="btn btn-secondary" type="button">Cargar</button>
+            <button id="deletePresetBtn" class="btn btn-danger" type="button">Eliminar</button>
+          </div>
+        </section>
+
+        <!-- Export -->
+        <section class="panel panel-export" data-tab-panel="export">
+          <h2 class="panel-title">Exportación</h2>
+
+          <button id="exportPngBtn" class="btn btn-primary btn-full" type="button">Exportar PNG</button>
+          <button id="recordWebmBtn" class="btn btn-accent btn-full" type="button">Grabar Loop (WebM)</button>
+
+          <div id="recordProgressWrap" class="progress-wrap hidden">
+            <div class="progress-bar-bg">
+              <div id="recordProgressBar" class="progress-bar-fill"></div>
+            </div>
+            <span id="recordProgressText" class="progress-text">Grabando 0%</span>
+          </div>
+        </section>
+
+        <footer class="shortcuts-hint">
+          <span><kbd>Espacio</kbd> Play/Pausa</span>
+          <span><kbd>R</kbd> Semilla</span>
+        </footer>
+      </div>
+    </aside>
+
+    <!-- Main Stage -->
+    <main class="stage-area">
+      <div class="stage-topbar">
+        <div class="stage-meta">
+          <span id="metaGenerator">Waves</span>
+          <span class="meta-sep">•</span>
+          <span id="metaResolution">1920 × 1080</span>
+        </div>
+        <div class="stage-status">
+          <div class="mobile-quick-actions">
+            <button id="mobilePlayBtn" class="btn btn-icon" type="button" aria-label="Pausar o reanudar" title="Play / Pausa">⏸</button>
+            <button id="mobileSeedBtn" class="btn btn-icon" type="button" aria-label="Nueva semilla" title="Nueva semilla">↻</button>
+          </div>
+          <div class="loop-pill">
+            <span>Loop</span>
+            <div class="loop-track"><div id="loopIndicator" class="loop-fill"></div></div>
+          </div>
+          <span id="fpsCounter" class="fps-badge">60 FPS</span>
+        </div>
+      </div>
+
+      <div class="stage-viewport">
+        <div class="canvas-wrapper" id="canvasWrapper">
+          <canvas id="stage" width="1920" height="1080"></canvas>
+          <div id="recOverlay" class="rec-overlay hidden">
+            <span class="rec-dot"></span>
+            <span>REC LOOP</span>
+          </div>
+          <div id="statusToast" class="status-toast hidden"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Core -->
+  <script src="js/core/prng.js"></script>
+  <script src="js/core/palettes.js"></script>
+  <script src="js/core/gl-utils.js"></script>
+  <script src="js/core/exporter.js"></script>
+
+  <!-- Generators (Canvas 2D) -->
+  <script src="js/generators/waves.js"></script>
+  <script src="js/generators/grids.js"></script>
+  <script src="js/generators/stripes.js"></script>
+  <script src="js/generators/topography.js"></script>
+  <script src="js/generators/mosaic.js"></script>
+  <script src="js/generators/trigradient.js"></script>
+  <script src="js/generators/scales.js"></script>
+
+  <!-- Generators (WebGL2) -->
+  <script src="js/generators/mesh.js"></script>
+  <script src="js/generators/spotlights.js"></script>
+  <script src="js/generators/planet.js"></script>
+  <script src="js/generators/wormhole.js"></script>
+
+  <!-- Main App -->
+  <script src="js/app.js"></script>
+</body>
+</html>

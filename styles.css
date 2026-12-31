@@ -476,6 +476,26 @@ kbd {
   border-radius: 4px;
 }
 
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  background: #141418;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.github-link:hover {
+  color: var(--text-main);
+  background: #22222a;
+  border-color: #3f3f4d;
+}
+
 .stage-viewport {
   flex: 1;
   min-height: 0;

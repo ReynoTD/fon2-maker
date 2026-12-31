@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://reynotd.github.io/fon2-maker/sitemap.xml

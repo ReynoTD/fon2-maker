@@ -3,11 +3,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Fon2 Maker</title>
+  <title>Fon2 Maker — Generador Gratis de Fondos Animados para Videos (HD y 4K)</title>
+  <meta
+    name="description"
+    content="Crea fondos animados en loop y fondos estáticos HD y 4K gratis sin marca de agua para videos de YouTube, TikTok, Reels y CapCut. 100% local en tu navegador."
+  />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="canonical" href="https://reynotd.github.io/fon2-maker/" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="Fon2 Maker" />
+  <meta property="og:url" content="https://reynotd.github.io/fon2-maker/" />
+  <meta property="og:title" content="Fon2 Maker — Generador Gratis de Fondos Animados para Videos" />
+  <meta
+    property="og:description"
+    content="Genera fondos para videos de YouTube, TikTok, Reels y CapCut en loop perfecto (WebM 60 FPS y PNG 4K), gratis y sin marca de agua."
+  />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Fon2 Maker — Generador Gratis de Fondos Animados para Videos" />
+  <meta
+    name="twitter:description"
+    content="Crea fondos animados en loop perfecto y fondos estáticos HD/4K gratis sin marca de agua, 100% en tu navegador."
+  />
+
+  <!-- Structured Data (WebApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Fon2 Maker",
+        "url": "https://reynotd.github.io/fon2-maker/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "inLanguage": "es",
+        "isAccessibleForFree": true,
+        "description": "Generador web gratuito y 100% local de fondos animados en loop perfecto (WebM 60 FPS) y fondos estáticos (PNG HD y 4K) para videos de YouTube, TikTok, Reels y CapCut.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Los fondos para videos de Fon2 Maker son gratis y sin marca de agua?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Fon2 Maker es 100% gratuito, de código abierto y exporta tanto imágenes PNG (hasta 4K) como videos WebM en loop a 60 FPS sin marcas de agua ni registros."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Puedo usar los fondos en CapCut, YouTube, TikTok o Premiere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Incluye formatos nativos 16:9 (1920×1080 y 4K) para YouTube y presentaciones, 9:16 (1080×1920) para TikTok, Reels y Shorts, y 1:1 cuadrado. Los archivos PNG y WebM se importan directamente en CapCut, DaVinci Resolve, Premiere Pro y OBS."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué significa que los fondos animados están en loop perfecto?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cada animación completa un ciclo matemático exacto según la duración configurada (de 2 a 16 segundos), por lo que el último fotograma conecta con el primero sin saltos al repetir el clip en tu editor de video."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Necesito subir archivos o crear una cuenta?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Todo se renderiza localmente en tu navegador usando Canvas 2D y WebGL2, por lo que es rápido, privado y funciona incluso sin conexión a internet."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="studio-shell">
+  <div class="studio-shell" id="top">
     <!-- Sidebar -->
     <aside class="sidebar">
       <header class="brand">
@@ -194,6 +280,18 @@
           </div>
           <span id="fpsCounter" class="fps-badge">60 FPS</span>
           <a
+            class="topbar-icon-link"
+            href="#guia"
+            aria-label="Cómo usar Fon2 Maker y preguntas frecuentes"
+            title="Guía y ayuda"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </a>
+          <a
             class="github-link"
             href="https://github.com/ReynoTD/fon2-maker"
             target="_blank"
@@ -220,6 +318,134 @@
       </div>
     </main>
   </div>
+
+  <!-- Info, Guide & SEO Section -->
+  <section id="guia" class="info-section" aria-labelledby="info-heading">
+    <div class="info-container">
+      <div class="info-header">
+        <div>
+          <span class="info-kicker">Estudio Web 100% Local · Canvas 2D + WebGL2</span>
+          <h2 id="info-heading">Generador gratis de fondos animados para videos HD y 4K</h2>
+          <p class="info-lead">
+            <strong>Fon2 Maker</strong> te permite crear <strong>fondos para videos</strong> estáticos y en movimiento
+            con <em>loop</em> perfecto, sin marcas de agua, sin registros y directamente en tu navegador.
+            Diseñado para creadores de <strong>YouTube</strong>, <strong>TikTok</strong>, <strong>Reels</strong>,
+            <strong>CapCut</strong>, presentaciones y videos educativos.
+          </p>
+        </div>
+        <a href="#top" class="btn btn-accent back-to-studio">↑ Volver al estudio</a>
+      </div>
+
+      <div class="info-block">
+        <h3>Cómo hacer fondos animados para videos en 3 pasos</h3>
+        <div class="info-grid-3">
+          <article class="info-card">
+            <span class="step-num">01</span>
+            <h4>Elige estilo y formato</h4>
+            <p>
+              Selecciona uno de los 11 generadores procedurales y define la resolución exacta:
+              <strong>16:9 (Full HD / 4K)</strong> para YouTube, <strong>9:16</strong> para TikTok y Reels o <strong>1:1</strong> cuadrado.
+            </p>
+          </article>
+          <article class="info-card">
+            <span class="step-num">02</span>
+            <h4>Personaliza color, semilla y FX</h4>
+            <p>
+              Usa las paletas curadas o tus propios 4 colores, cambia la semilla para obtener variaciones únicas y aplica
+              <strong>Film Grain</strong>, <strong>Vignette</strong> y <strong>Glow</strong> en GPU a 60 FPS.
+            </p>
+          </article>
+          <article class="info-card">
+            <span class="step-num">03</span>
+            <h4>Exporta en PNG o WebM en loop</h4>
+            <p>
+              Descarga un fotograma en <strong>PNG de alta resolución</strong> o graba un ciclo completo en
+              <strong>WebM (60 FPS)</strong> listo para repetir sin cortes en CapCut, Premiere, DaVinci o OBS.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <h3>Fondos listos para cada plataforma y tipo de proyecto</h3>
+        <div class="info-grid-2">
+          <article class="info-card">
+            <h4>Fondos para videos de YouTube y OBS (16:9 HD y 4K)</h4>
+            <p>
+              Ideal para intros, pantallas de espera, podcasts visuales, tutoriales y fondos de cámara. Exporta en
+              1920×1080 o 3840×2160 con estética minimalista y grano de cine.
+            </p>
+          </article>
+          <article class="info-card">
+            <h4>Fondos para videos de TikTok, Reels y Shorts (9:16)</h4>
+            <p>
+              Relación vertical nativa 1080×1920 lista para usar como fondo detrás de texto, subtítulos dinámicos,
+              frases o clips editados en <strong>CapCut</strong> desde tu computadora o teléfono.
+            </p>
+          </article>
+          <article class="info-card">
+            <h4>Videos educativos, cursos y presentaciones</h4>
+            <p>
+              Estilos limpios como <em>Mesh Gradient</em>, <em>Waves</em>, <em>Topography</em> o <em>Spotlights</em>
+              aportan movimiento sutil sin distraer del texto ni del contenido principal.
+            </p>
+          </article>
+          <article class="info-card">
+            <h4>11 generadores procedurales + presets locales</h4>
+            <p>
+              Incluye <em>Waves</em>, <em>Grids</em>, <em>Stripes</em>, <em>Topography</em>, <em>Bauhaus Mosaic</em>,
+              <em>Trigradient</em>, <em>Isometric Scales</em>, <em>Mesh Gradient</em>, <em>Spotlights / Aurora</em>,
+              <em>Planet / 3D Orb</em> y <em>Wormhole / Vortex</em>. Guarda tus configuraciones favoritas en tu navegador.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <h3>Preguntas frecuentes</h3>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>¿Los fondos para videos de Fon2 Maker son gratis y sin marca de agua?</summary>
+            <p>
+              Sí. Fon2 Maker es 100% gratuito, de código abierto y exporta tanto imágenes PNG (hasta 4K) como videos
+              WebM en loop a 60 FPS sin marcas de agua ni registros.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Puedo usar los fondos en CapCut, YouTube, TikTok o Premiere?</summary>
+            <p>
+              Sí. Incluye formatos nativos 16:9 (1920×1080 y 4K) para YouTube y presentaciones, 9:16 (1080×1920) para
+              TikTok, Reels y Shorts, y 1:1 cuadrado. Los archivos PNG y WebM se importan directamente en CapCut,
+              DaVinci Resolve, Premiere Pro y OBS.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué significa que los fondos animados están en loop perfecto?</summary>
+            <p>
+              Cada animación completa un ciclo matemático exacto según la duración configurada (de 2 a 16 segundos),
+              por lo que el último fotograma conecta con el primero sin saltos al repetir el clip en tu editor de video.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Necesito subir archivos o crear una cuenta?</summary>
+            <p>
+              No. Todo se renderiza localmente en tu navegador usando Canvas 2D y WebGL2, por lo que es rápido, privado
+              y funciona incluso sin conexión a internet.
+            </p>
+          </details>
+        </div>
+      </div>
+
+      <footer class="info-footer">
+        <span>Fon2 Maker · Generador local de fondos para videos</span>
+        <div class="info-footer-links">
+          <a href="#top">Volver al estudio</a>
+          <span>·</span>
+          <a href="https://github.com/ReynoTD/fon2-maker" target="_blank" rel="noopener noreferrer">Código en GitHub</a>
+        </div>
+      </footer>
+    </div>
+  </section>
 
   <!-- Core -->
   <script src="js/core/prng.js"></script>
